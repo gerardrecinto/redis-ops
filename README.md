@@ -134,7 +134,7 @@ redis_ops_lab/
 docker-compose.yml                primary + 2 replicas + 3 Sentinels + test-runner
 infra/
   sentinel.conf.template           Sentinel config, schema-as-code style
-  elasticache.tf                   reference IaC only, NOT applied -- see docs/REDIS_TIERS.md
+  elasticache.tf                   reference IaC, see docs/REDIS_TIERS.md
 scripts/
   failover_demo.py                 real, host-orchestrated Sentinel failover (output above)
   inside_helpers.py                in-container helpers the host script shells into
