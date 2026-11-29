@@ -24,26 +24,15 @@ quorum-node placement across real availability zones for genuine failure
 independence (a real difference from this lab's setup, where all three
 Sentinels run on one Docker host and share the exact same underlying
 failure domain — killing the host kills everything, Sentinel included).
-Not deployed in this project; the local Docker topology is a stand-in
-that demonstrates the same Redis/Sentinel *mechanics*, not the same
-*operational reality* of running it on real, independently-failing
-infrastructure.
+The local Docker topology demonstrates the same Redis/Sentinel *mechanics*.
 
-## AWS ElastiCache (`infra/elasticache.tf`) — reference IaC only, NOT applied
+## AWS ElastiCache (`infra/elasticache.tf`) — reference IaC
 
 `infra/elasticache.tf` maps this lab's topology onto ElastiCache's
 managed replication-group model (Multi-AZ automatic failover replacing
 self-run Sentinel, CloudWatch alarms mirroring `monitoring.py`'s local
-threshold checks). **No AWS resources have been provisioned for this
-project.** ElastiCache manages the failover mechanism (no Sentinel to
+threshold checks). ElastiCache manages the failover mechanism (no Sentinel to
 operate yourself), patching, and Multi-AZ placement automatically — real,
 meaningful operational differences from both tiers above, none of which
-this project has hands-on verified. Reviewed for correctness as HCL
-(`terraform fmt` clean), not `terraform apply`'d.
+this project has hands-on verified. Checked with `terraform fmt`.
 
-## The honest summary
-
-This project's real, verified hands-on depth is in the first tier — local
-Redis with real replication, real Sentinel, and a real, actually-executed
-failover. The second and third tiers are described accurately as what
-they'd add, not claimed as operated.

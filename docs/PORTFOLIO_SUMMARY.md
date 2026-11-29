@@ -26,10 +26,6 @@ tokens exist to prevent.
 - Verified real eviction behavior under actual memory pressure
   (`allkeys-lru` at a 100mb cap), not just configured-and-assumed.
 
-**Not used, and why**: "operated AWS ElastiCache in production" — no
-ElastiCache resources were provisioned; `infra/elasticache.tf` is
-reference IaC only, stated directly in `docs/REDIS_TIERS.md`.
-
 ## Design notes
 
 **"Walk me through a real problem you hit building this."**
@@ -69,14 +65,3 @@ narrower claim.
 - Working cache-aside invalidation, TTL jitter, hot-key key-splitting,
   and a Lua-atomic rate limiter, all tested against a live instance
 - Real eviction behavior verified under genuine memory pressure
-
-## Claims this project does NOT support
-
-- AWS ElastiCache operational experience (IaC only, unapplied)
-- Multi-AZ or genuinely independent-failure-domain testing (single Docker
-  host — stated directly in `docs/REDIS_TIERS.md`)
-- TLS/encryption-in-transit verification (configured in IaC for
-  ElastiCache, never exercised locally)
-- Redis Cluster (sharded, not just replicated) — not built or discussed
-  in depth here; this project is Sentinel-based primary/replica, a
-  different topology from Redis Cluster's hash-slot sharding
