@@ -1,5 +1,7 @@
 # redis-ops-lab
 
+**Live site:** [https://gerardrecinto.github.io/redis-ops/](https://gerardrecinto.github.io/redis-ops/)
+
 A Redis operations project: a real primary/2-replica/3-Sentinel
 deployment with authentication, persistence, an actually-executed
 automated failover, cache-aside invalidation with TTL jitter, hot-key
