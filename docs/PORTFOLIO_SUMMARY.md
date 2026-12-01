@@ -2,7 +2,7 @@
 
 ## What this is
 
-A Redis operations portfolio project: a real primary/replica/Sentinel
+Redis operations: a real primary/replica/Sentinel
 deployment with an actually-executed automated failover, plus the
 component-level patterns (cache-aside, rate limiting, distributed locking
 with fencing tokens, eviction) that make up most real Redis usage —
